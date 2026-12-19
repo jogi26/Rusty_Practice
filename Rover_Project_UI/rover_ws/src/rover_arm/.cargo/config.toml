@@ -1,0 +1,4 @@
+# Only generate Rust types for the message packages this node uses. See the same
+# file in rover_drive for why.
+[env]
+IDL_PACKAGE_FILTER = "rover_msgs"

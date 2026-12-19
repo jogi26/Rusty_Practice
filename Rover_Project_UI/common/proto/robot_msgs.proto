@@ -1,0 +1,18 @@
+// Defines packages
+syntax = "proto3";
+
+package rover;
+
+message MoveCommand {
+  float linear_velocity = 1;
+  float angulary_velocity = 2;
+  bool is_active = 3;
+}
+
+message TelemetryUpdate {
+  float x_pos = 1;
+  float y_pos = 2;
+  uint32 battery_level = 3; // proto has no u8; uint32 is the smallest unsigned type
+  float speed = 4;
+  bool is_moving = 5;
+}

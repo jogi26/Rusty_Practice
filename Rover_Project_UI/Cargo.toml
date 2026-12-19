@@ -1,0 +1,6 @@
+# Laptop side. The robot side is the ROS 2 workspace in rover_ws/, which is
+# built on the Pi with colcon, so Cargo must not treat it as part of this one.
+[workspace]
+resolver = "3"
+members = ["rover_client"]
+exclude = ["rover_ws", "rover_server", "common"]

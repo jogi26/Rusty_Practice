@@ -1,0 +1,23 @@
+[package]
+name = "rover_arm"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["ros"]
+# Off (`cargo test --no-default-features`) lets the arm logic be tested on a
+# computer without ROS installed.
+ros = ["dep:r2r", "dep:futures", "dep:ctrlc"]
+
+[[bin]]
+name = "rover_arm"
+path = "src/main.rs"
+required-features = ["ros"]
+
+[dependencies]
+r2r = { version = "0.9.7", optional = true }
+futures = { version = "0.3", optional = true }
+ctrlc = { version = "3", features = ["termination"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+i2cdev = "0.6"

@@ -1,0 +1,10 @@
+[package]
+name = "rover_camera"
+version = "0.1.0"
+edition = "2024"
+
+# Linux only: it uses the kernel's camera interface (V4L2).
+[dependencies]
+ctrlc = { version = "3", features = ["termination"] }
+r2r = "0.9.7"
+v4l = "0.14"

@@ -1,0 +1,5 @@
+# Only generate Rust types for the message packages this node uses. Without this
+# r2r builds every message installed on the Pi, which is slow and memory hungry.
+# Nested types count too: DriveStatus and Twist need nothing beyond these.
+[env]
+IDL_PACKAGE_FILTER = "geometry_msgs;std_msgs;rover_msgs"

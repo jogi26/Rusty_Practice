@@ -1,0 +1,43 @@
+# Settings for the rover's nodes. Numbers with a decimal point must keep it.
+
+rover_drive:
+  ros__parameters:
+    # "simulated" only prints speeds. "tb6612" drives the real motors.
+    motor_driver: simulated
+    # Set to true if a wheel turns backward when the rover should go forward.
+    left_reversed: false
+    right_reversed: false
+    # PLACEHOLDERS: measure these on the real rover before using "tb6612".
+    wheel_separation: 0.40   # metres between the left and right wheels
+    max_wheel_speed: 0.50    # m/s at full power
+    # Stop if no /cmd_vel arrives for this many seconds (WiFi dropped, app closed).
+    command_timeout: 0.5
+
+rover_arm:
+  ros__parameters:
+    # "simulated" only prints servo angles. "pca9685" moves the real servos.
+    servo_driver: simulated
+    i2c_bus: /dev/i2c-1
+    # The board's clock. Change it only if you have measured the real pulse length.
+    oscillator_hz: 25000000.0
+    # Degrees added to each servo so that 0 is the true middle of the joint. If the
+    # two servos of a pair disagree they fight each other and overheat.
+    trim_base: 0.0
+    trim_shoulder_a: 0.0
+    trim_shoulder_b: 0.0
+    trim_elbow_a: 0.0
+    trim_elbow_b: 0.0
+    trim_gripper: 0.0
+    # 1.0 if a positive angle moves the joint this way, otherwise -1.0. The check that
+    # protects the base servo is wrong until these are right.
+    sign_base: 1.0           # towards +Y along the rover's edge
+    sign_shoulder: 1.0       # outward and down
+    sign_elbow: 1.0          # outward and down
+
+rover_camera:
+  ros__parameters:
+    # Better: the stable name from `ls /dev/v4l/by-id/` ending in video-index0.
+    device: /dev/video0
+    width: 640
+    height: 480
+    fps: 15
